@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="survey">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>TAN HERADHE RAT DJENDRA — Software Developer &amp; Creative Technologist</title>
+<meta name="description" content="Portfolio &amp; playground of Tan Heradhe Rat Djendra. Bridging clean code and visual storytelling — mobile/web engineering by day, motion graphics &amp; cinematic visuals by night." />
+<meta name="theme-color" content="#0a0a0a" />
+
+<!-- ── TYPEFACES ─────────────────────────────────────────────── -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="is-loading">
+
+<!-- ══════════════════════════════════════════════════════════════
+     BOOT SEQUENCE
+══════════════════════════════════════════════════════════════ -->
+<div id="preloader" aria-hidden="true">
+  <div class="pre__inner">
+    <div class="pre__label">
+      <span data-pre-status>TRIANGULATING TERRAIN</span>
+      <span data-pre-count>000</span>
+    </div>
+    <div class="pre__bar"><i data-pre-bar></i></div>
+    <div class="pre__meta">
+      <span>SURVEY GRID 01 / TAN.DJENDRA</span>
+      <span>07°15'S · 112°45'E</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CANVAS LAYERS
+══════════════════════════════════════════════════════════════ -->
+<canvas id="topo-canvas" aria-hidden="true"></canvas>
+<canvas id="matrix-canvas" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div id="vignette" aria-hidden="true"></div>
+
+<!-- Custom cursor -->
+<div id="cursor" aria-hidden="true">
+  <svg class="cursor__ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" /></svg>
+  <span class="cursor__label"></span>
+</div>
+<div id="cursor-dot" aria-hidden="true"></div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════════════════════ -->
+<header id="nav">
+  <a href="#hero" class="nav__mark" data-magnetic data-cursor="hide">
+    <span class="nav__glyph">▲</span>
+    <span class="nav__name">T.H.R.D</span>
+  </a>
+
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#work"     data-nav><i>A.02</i> WORK</a>
+    <a href="#motion"   data-nav><i>A.03</i> MOTION</a>
+    <a href="#field"    data-nav><i>A.04</i> FIELD</a>
+    <a href="#matrix"   data-nav><i>A.05</i> MATRIX</a>
+    <a href="#contact"  data-nav><i>A.06</i> CONTACT</a>
+  </nav>
+
+  <div class="nav__tools">
+    <button class="tool" data-palette-cycle type="button" title="Cycle height-map palette">
+      <span class="tool__sw" data-palette-swatch></span>
+      <span data-palette-name>SURVEY</span>
+    </button>
+    <button class="tool" data-terminal-open type="button" title="Open terminal (~ or Ctrl+K)">
+      <span class="tool__key">~</span> <span class="tool__txt">CLI</span>
+    </button>
+    <button class="tool tool--menu" data-menu-toggle type="button" aria-expanded="false" aria-controls="menu">
+      <span class="tool__bars" aria-hidden="true"><i></i><i></i></span>
+      <span class="tool__txt">INDEX</span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile index overlay -->
+<div id="menu" hidden>
+  <nav class="menu__list" aria-label="Sections">
+    <a href="#work"    data-menu-link><i class="mono">A.02</i><span>WORK</span></a>
+    <a href="#motion"  data-menu-link><i class="mono">A.03</i><span>MOTION</span></a>
+    <a href="#field"   data-menu-link><i class="mono">A.04</i><span>FIELD</span></a>
+    <a href="#matrix"  data-menu-link><i class="mono">A.05</i><span>MATRIX</span></a>
+    <a href="#contact" data-menu-link><i class="mono">A.06</i><span>CONTACT</span></a>
+  </nav>
+  <div class="menu__foot mono">
+    <a href="mailto:tandjendra11@gmail.com">tandjendra11@gmail.com</a>
+    <span>07°15'S · 112°45'E</span>
+  </div>
+</div>
+
+<!-- Left instrument rail -->
+<aside id="hud" aria-hidden="true">
+  <div class="hud__title">ELEVATION PROFILE</div>
+  <div class="hud__track"><i data-hud-bar></i></div>
+  <div class="hud__read"><b data-hud-alt>0000</b> M</div>
+</aside>
+
+<!-- Right sector rail -->
+<aside id="sector" aria-hidden="true">
+  <span data-sector>SECTOR A.01 — BASECAMP</span>
+</aside>
+
+<main id="smooth-content">
+
+<!-- ══════════════════════════════════════════════════════════════
+     SECTION A — HERO / BASECAMP
+══════════════════════════════════════════════════════════════ -->
+<section id="hero" class="sec sec--hero" data-sector-name="SECTOR A.01 — BASECAMP" data-alt="0240">
+
+  <div class="hero__grid">
+    <div class="hero__coord mono">
+      <span class="tick">[ 07°15'12"S · 112°45'08"E ]</span>
+      <span class="tick">CONTOUR INTERVAL — 20 M</span>
+    </div>
+
+    <h1 class="hero__title">
+      <span class="line"><span data-reveal data-fit>TAN HERADHE</span></span>
+      <span class="line"><span data-reveal data-fit="0.94">RAT DJENDRA</span><em class="hero__ast">✳</em></span>
+    </h1>
+
+    <div class="hero__rule"><i></i></div>
+
+    <p class="hero__role mono" data-reveal-fade>
+      SOFTWARE DEVELOPER <span class="sep">/</span> CREATIVE TECHNOLOGIST
+    </p>
+
+    <div class="hero__body">
+      <p data-reveal-fade>
+        Bridging clean code and visual storytelling. Building seamless mobile/web apps
+        by day, crafting high-energy motion graphics &amp; cinematic visuals by night.
+      </p>
+      <div class="hero__cta">
+        <a href="#work" class="btn-mag" data-magnetic data-cursor="hide">
+          <span class="btn-mag__fill"></span>
+          <span class="btn-mag__txt">EXPLORE TRAIL</span>
+          <span class="btn-mag__arw">↘</span>
+        </a>
+        <button class="btn-ghost" data-terminal-open type="button">
+          OPEN CLI <kbd>~</kbd>
+        </button>
+      </div>
+    </div>
+
+    <ul class="hero__stats mono" data-reveal-stagger>
+      <li><b>02</b><span>SHIPPED SYSTEMS</span></li>
+      <li><b>05</b><span>PLAYGROUND TOYS</span></li>
+      <li><b>∞</b><span>RENDER HOURS</span></li>
+    </ul>
+  </div>
+
+  <!-- Kinetic marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" data-marquee>
+      <span>TAN HERADHE RAT DJENDRA <em>—</em> SOFTWARE DEVELOPER &amp; CREATIVE TECHNOLOGIST <em>▲</em>&nbsp;</span>
+      <span>TAN HERADHE RAT DJENDRA <em>—</em> SOFTWARE DEVELOPER &amp; CREATIVE TECHNOLOGIST <em>▲</em>&nbsp;</span>
+      <span>TAN HERADHE RAT DJENDRA <em>—</em> SOFTWARE DEVELOPER &amp; CREATIVE TECHNOLOGIST <em>▲</em>&nbsp;</span>
+    </div>
+  </div>
+
+  <div class="hero__scroll mono">
+    <span>SCROLL TO ASCEND</span>
+    <i class="hero__scrollbar"></i>
+  </div>
+
+  <div class="hero__hint mono">DRAG THE TERRAIN — CLICK TO DISPLACE</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SECTION B — SOFTWARE DEVELOPMENT
+══════════════════════════════════════════════════════════════ -->
+<section id="work" class="sec sec--work" data-sector-name="SECTOR A.02 — ENGINEERING" data-alt="0860">
+
+  <div class="sec__head">
+    <div class="sec__head-top">
+      <span class="sec__idx mono">A.02</span>
+      <span class="sec__alt mono">ALT. 860 M · 02 ENTRIES</span>
+    </div>
+    <h2 class="sec__title">
+      <span class="line"><span data-reveal data-fit>ENGINEERING</span></span>
+    </h2>
+  </div>
+
+  <div class="work__grid">
+
+    <!-- ── PROJECT 01 ─────────────────────────────────────── -->
+    <article class="proj proj--01" data-tilt>
+      <div class="proj__media" data-tilt-layer="18">
+        <img
+          src="assets/images/gratify-music.jpg"
+          alt="Gratify Music — mobile streaming interface"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://placehold.co/600x400/111111/e2ff52?text=GRATIFY+MUSIC';" />
+        <span class="proj__scan"></span>
+        <span class="proj__badge mono">01 / MOBILE</span>
+      </div>
+
+      <div class="proj__body">
+        <div class="proj__meta mono">
+          <span>MOBILE APPLICATION</span>
+          <span>2024 —</span>
+        </div>
+        <h3 class="proj__name" data-tilt-layer="34">Gratify<br />Music</h3>
+        <p class="proj__desc">
+          Ad-free social music streaming player designed for uninterrupted listening
+          and community experiences.
+        </p>
+        <ul class="stack mono">
+          <li>FLUTTER</li><li>KOTLIN</li><li>REST API</li>
+        </ul>
+        <div class="proj__cta">
+          <a class="lnk" href="https://github.com/TanDjendra" target="_blank" rel="noopener" data-magnetic>
+            VIEW ON GITHUB <i>↗</i>
+          </a>
+          <a class="lnk lnk--alt" href="assets/files/gratify-music.apk" download data-magnetic>
+            DOWNLOAD APK <i>↓</i>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── PROJECT 02 ─────────────────────────────────────── -->
+    <article class="proj proj--02" data-tilt>
+      <div class="proj__body">
+        <div class="proj__meta mono">
+          <span>FULL-STACK WEB &amp; AUTOMATION</span>
+          <span class="live">● LIVE PLAYGROUND</span>
+        </div>
+        <h3 class="proj__name" data-tilt-layer="34">Auto-Post<br />Menfess</h3>
+        <p class="proj__desc">
+          Anonymous secret message platform that dynamically transforms user text input
+          into a 1:1 image card and automatically publishes it to Instagram feed via Meta API.
+        </p>
+        <ul class="stack mono">
+          <li>PYTHON</li><li>WEB UI</li><li>META GRAPH API</li><li>TEXT-TO-IMAGE</li>
+        </ul>
+        <div class="proj__cta">
+          <a class="lnk" href="https://github.com/TanDjendra" target="_blank" rel="noopener" data-magnetic>
+            VIEW ON GITHUB <i>↗</i>
+          </a>
+          <a class="lnk lnk--alt" href="#menfess" data-magnetic>TRY IT BELOW <i>↓</i></a>
+        </div>
+      </div>
+
+      <div class="proj__media proj__media--alt" data-tilt-layer="18">
+        <img
+          src="assets/images/menfess-bot.jpg"
+          alt="Auto-post menfess automation pipeline"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://placehold.co/600x400/111111/ff3300?text=MENFESS+ENGINE';" />
+        <span class="proj__scan"></span>
+        <span class="proj__badge mono">02 / WEB</span>
+      </div>
+    </article>
+  </div>
+
+  <!-- ── LIVE MENFESS CARD GENERATOR ─────────────────────── -->
+  <div id="menfess" class="mf">
+    <div class="mf__head">
+      <span class="mf__tag mono">PLAYGROUND 01</span>
+      <h3 class="mf__title">Live Card Generator</h3>
+      <p class="mf__sub mono">
+        TYPE A SECRET → RENDERED 1:1 INSTAGRAM CARD IN REAL TIME → EXPORT PNG
+      </p>
+    </div>
+
+    <div class="mf__wrap">
+      <!-- CONTROLS -->
+      <div class="mf__panel">
+        <div class="field">
+          <label class="mono" for="mf-to">RECIPIENT</label>
+          <input id="mf-to" type="text" maxlength="28" value="Someone in 12 IPA 3" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label class="mono" for="mf-msg">SECRET MESSAGE <b data-mf-count>0/220</b></label>
+          <textarea id="mf-msg" rows="5" maxlength="220" placeholder="Type it. Nobody will know it was you."></textarea>
+        </div>
+        <div class="field field--row">
+          <div>
+            <label class="mono" for="mf-from">SENDER ALIAS</label>
+            <input id="mf-from" type="text" maxlength="20" value="anonymous" autocomplete="off" />
+          </div>
+          <div>
+            <label class="mono" for="mf-tag">HASHTAG</label>
+            <input id="mf-tag" type="text" maxlength="20" value="#menfess" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="mono">CARD THEME</label>
+          <div class="swatches" data-mf-themes>
+            <button type="button" class="sw is-active" data-theme="topo"  title="Topo">TOPO</button>
+            <button type="button" class="sw" data-theme="acid"  title="Acid">ACID</button>
+            <button type="button" class="sw" data-theme="noir"  title="Noir">NOIR</button>
+            <button type="button" class="sw" data-theme="ember" title="Ember">EMBER</button>
+          </div>
+        </div>
+
+        <div class="mf__actions">
+          <button class="btn-solid" type="button" data-mf-export data-magnetic>EXPORT PNG <i>↓</i></button>
+          <button class="btn-ghost" type="button" data-mf-random>RANDOMIZE</button>
+        </div>
+
+        <p class="mf__note mono">
+          // IN PRODUCTION THIS PAYLOAD IS POSTED TO <b>graph.facebook.com/v20.0/{ig-user-id}/media</b>
+        </p>
+      </div>
+
+      <!-- LIVE CARD -->
+      <div class="mf__stage">
+        <div class="mf__card" data-mf-card data-theme="topo">
+          <canvas class="mf__card-bg" data-mf-bg aria-hidden="true"></canvas>
+          <div class="mf__card-inner">
+            <header class="mf__card-top mono">
+              <span data-mf-id>#MF-0001</span>
+              <span data-mf-tagout>#menfess</span>
+            </header>
+            <div class="mf__card-mid">
+              <span class="mf__to mono">TO — <b data-mf-toout>Someone in 12 IPA 3</b></span>
+              <p class="mf__text" data-mf-msgout>Type it. Nobody will know it was you.</p>
+            </div>
+            <footer class="mf__card-bot mono">
+              <span>FROM — <b data-mf-fromout>anonymous</b></span>
+              <span class="mf__brand">▲ AUTO-POST</span>
+            </footer>
+          </div>
+        </div>
+        <span class="mf__dim mono">1080 × 1080 · JPEG Q92</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SECTION C — CREATIVE MOTION & VISUAL
+══════════════════════════════════════════════════════════════ -->
+<section id="motion" class="sec sec--motion" data-sector-name="SECTOR A.03 — POST-PRODUCTION" data-alt="1420">
+
+  <div class="sec__head">
+    <div class="sec__head-top">
+      <span class="sec__idx mono">A.03</span>
+      <span class="sec__alt mono">ALT. 1,420 M · AE · RESOLVE · BLENDER</span>
+    </div>
+    <h2 class="sec__title">
+      <span class="line"><span data-reveal data-fit>MOTION &amp;</span></span>
+      <span class="line"><span data-reveal data-fit>VISUALS</span></span>
+    </h2>
+  </div>
+
+  <p class="motion__lede">
+    AMVs, GMVs, kinetic typography and 3D renders — cut for rhythm, graded for mood,
+    composited until the frame earns its cut.
+  </p>
+
+  <!-- Editorial video grid -->
+  <div class="reel" data-video-zone>
+    <a class="reel__item reel__item--a" href="https://www.youtube.com/@TanDjendra" target="_blank" rel="noopener" data-cursor="play">
+      <img src="assets/images/reel-amv.jpg" alt="AMV edit still" loading="lazy"
+           onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/e2ff52?text=AMV+/+SAKURA+CUT';" />
+      <div class="reel__meta mono"><span>01</span><span>AMV — SAKURA CUT</span><span>AE · RESOLVE</span></div>
+    </a>
+    <a class="reel__item reel__item--b" href="https://www.youtube.com/@TanDjendra" target="_blank" rel="noopener" data-cursor="play">
+      <img src="assets/images/reel-kinetic.jpg" alt="Kinetic typography still" loading="lazy"
+           onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/ffffff?text=KINETIC+TYPE';" />
+      <div class="reel__meta mono"><span>02</span><span>KINETIC TYPOGRAPHY</span><span>AFTER EFFECTS</span></div>
+    </a>
+    <a class="reel__item reel__item--c" href="https://www.youtube.com/@TanDjendra" target="_blank" rel="noopener" data-cursor="play">
+      <img src="assets/images/reel-3d.jpg" alt="Blender 3D render still" loading="lazy"
+           onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/ff3300?text=3D+RENDER';" />
+      <div class="reel__meta mono"><span>03</span><span>3D VISUAL RENDER</span><span>BLENDER · CYCLES</span></div>
+    </a>
+    <a class="reel__item reel__item--d" href="https://www.youtube.com/@TanDjendra" target="_blank" rel="noopener" data-cursor="play">
+      <img src="assets/images/reel-gmv.jpg" alt="GMV edit still" loading="lazy"
+           onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/e2ff52?text=GMV+/+VELOCITY';" />
+      <div class="reel__meta mono"><span>04</span><span>GMV — VELOCITY</span><span>RESOLVE · FUSION</span></div>
+    </a>
+  </div>
+
+  <div class="motion__cta">
+    <a class="btn-mag" href="https://www.youtube.com/@TanDjendra" target="_blank" rel="noopener" data-magnetic data-cursor="hide">
+      <span class="btn-mag__fill"></span>
+      <span class="btn-mag__txt">WATCH ON YOUTUBE</span>
+      <span class="btn-mag__arw">↗</span>
+    </a>
+    <button class="btn-ghost" type="button" data-embed-open>EMBED OVERLAY <i>▣</i></button>
+  </div>
+
+  <!-- ── AE LAYER INSPECTOR ──────────────────────────────── -->
+  <div class="ae" id="inspector">
+    <div class="ae__head">
+      <span class="mf__tag mono">PLAYGROUND 02</span>
+      <h3 class="mf__title">Layer Inspector</h3>
+      <p class="mf__sub mono">TOGGLE THE COMP STACK — SEE HOW A SHOT IS ACTUALLY BUILT</p>
+    </div>
+
+    <div class="ae__window">
+      <!-- title bar -->
+      <div class="ae__bar mono">
+        <span class="ae__dots"><i></i><i></i><i></i></span>
+        <span class="ae__file">SAKURA_CUT_v07.aep — Comp 1 · 1920×1080 · 24 fps</span>
+        <span class="ae__ram" data-ae-ram>RAM PREVIEW · 00:00:00:00</span>
+      </div>
+
+      <div class="ae__body">
+        <!-- PREVIEW STAGE -->
+        <div class="ae__stage" data-ae-stage>
+          <!-- low-contrast slate so the comp above it stays readable until a real plate lands -->
+          <img class="ae__plate" src="assets/images/ae-plate.jpg" alt="Raw footage plate" loading="lazy"
+               onerror="this.onerror=null;this.src='https://placehold.co/1600x900/171717/262626?text=A001_C012.MOV';" />
+
+          <div class="ae__lay ae__lay--grade" data-layer="grade"></div>
+          <div class="ae__lay ae__lay--vfx"   data-layer="vfx">
+            <span class="leak leak--1"></span><span class="leak leak--2"></span>
+          </div>
+          <div class="ae__lay ae__lay--type"  data-layer="type">
+            <span class="ae__kt" data-ae-kt>MOMENTUM</span>
+            <span class="ae__kt-sub mono" data-ae-kt2>EDIT · GRADE · COMPOSITE</span>
+          </div>
+          <div class="ae__lay ae__lay--grain" data-layer="grain"></div>
+
+          <div class="ae__safe" aria-hidden="true"><i></i><i></i></div>
+          <div class="ae__hudline mono">
+            <span data-ae-tc>00:00:00:00</span>
+            <span data-ae-active>5 LAYERS ACTIVE</span>
+          </div>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="ae__timeline">
+          <div class="ae__transport mono">
+            <button type="button" data-ae-play title="Play / pause RAM preview">▶</button>
+            <button type="button" data-ae-solo-clear title="Reset all layers">⟳</button>
+            <span class="ae__fps">24 fps · 00:00:05:00</span>
+          </div>
+
+          <div class="ae__track" data-ae-track>
+            <div class="ae__ruler mono" data-ae-ruler></div>
+            <div class="ae__playhead" data-ae-playhead><i></i></div>
+
+            <ul class="ae__layers" data-ae-layers>
+              <li class="ae__layer is-on" data-layer="grain" style="--bar:#8a8a8a">
+                <button class="eye" type="button" data-eye aria-label="Toggle layer">◉</button>
+                <span class="num mono">1</span>
+                <span class="nm">FILM GRAIN <i class="mono">Noise</i></span>
+                <span class="bar"><b></b><em style="left:18%"></em><em style="left:64%"></em></span>
+              </li>
+              <li class="ae__layer is-on" data-layer="type" style="--bar:#ffffff">
+                <button class="eye" type="button" data-eye aria-label="Toggle layer">◉</button>
+                <span class="num mono">2</span>
+                <span class="nm">KINETIC TYPE <i class="mono">Text + Animator</i></span>
+                <span class="bar"><b></b><em style="left:12%"></em><em style="left:41%"></em><em style="left:78%"></em></span>
+              </li>
+              <li class="ae__layer is-on" data-layer="vfx" style="--bar:#ff3300">
+                <button class="eye" type="button" data-eye aria-label="Toggle layer">◉</button>
+                <span class="num mono">3</span>
+                <span class="nm">VFX / LIGHT LEAK <i class="mono">Optical Flares</i></span>
+                <span class="bar"><b></b><em style="left:30%"></em><em style="left:86%"></em></span>
+              </li>
+              <li class="ae__layer is-on" data-layer="grade" style="--bar:#e2ff52">
+                <button class="eye" type="button" data-eye aria-label="Toggle layer">◉</button>
+                <span class="num mono">4</span>
+                <span class="nm">COLOR GRADE <i class="mono">Lumetri / LUT</i></span>
+                <span class="bar"><b></b><em style="left:6%"></em><em style="left:52%"></em></span>
+              </li>
+              <li class="ae__layer is-on" data-layer="raw" style="--bar:#3a3a3a">
+                <button class="eye" type="button" data-eye aria-label="Toggle layer">◉</button>
+                <span class="num mono">5</span>
+                <span class="nm">RAW FOOTAGE <i class="mono">A001_C012.mov</i></span>
+                <span class="bar"><b></b></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SECTION D — LEADERSHIP / FIELD LOG
+══════════════════════════════════════════════════════════════ -->
+<section id="field" class="sec sec--field" data-sector-name="SECTOR A.04 — FIELD LOG" data-alt="1780">
+
+  <div class="sec__head">
+    <div class="sec__head-top">
+      <span class="sec__idx mono">A.04</span>
+      <span class="sec__alt mono">ALT. 1,780 M · LEADERSHIP</span>
+    </div>
+    <h2 class="sec__title">
+      <span class="line"><span data-reveal data-fit>FIELD LOG</span></span>
+    </h2>
+  </div>
+
+  <div class="acc" data-accordion>
+    <article class="acc__item is-open">
+      <button class="acc__hd" type="button" data-acc-trigger aria-expanded="true">
+        <span class="acc__no mono">01</span>
+        <span class="acc__ttl">Head of Section 9 — ICT</span>
+        <span class="acc__org mono">OSIS / STUDENT COUNCIL</span>
+        <span class="acc__ico" aria-hidden="true"></span>
+      </button>
+      <div class="acc__pn">
+        <div class="acc__pn-in">
+          <p>
+            School-wide digital infrastructure, IT operations, and digital media coordination.
+            Owned the technical backbone behind every event — from network and hardware readiness
+            to the media output that represented it.
+          </p>
+          <ul class="acc__tags mono">
+            <li>DIGITAL INFRASTRUCTURE</li><li>IT OPERATIONS</li><li>MEDIA COORDINATION</li><li>TEAM LEAD</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="acc__item">
+      <button class="acc__hd" type="button" data-acc-trigger aria-expanded="false">
+        <span class="acc__no mono">02</span>
+        <span class="acc__ttl">Head of Editing Division</span>
+        <span class="acc__org mono">JOURNALISM CLUB</span>
+        <span class="acc__ico" aria-hidden="true"></span>
+      </button>
+      <div class="acc__pn">
+        <div class="acc__pn-in">
+          <p>
+            Creative direction, video editing pipeline, and media post-production standards
+            using After Effects and DaVinci Resolve. Built the templates, the LUT stack and the
+            review loop that kept every release on-brand.
+          </p>
+          <ul class="acc__tags mono">
+            <li>CREATIVE DIRECTION</li><li>EDIT PIPELINE</li><li>AFTER EFFECTS</li><li>DAVINCI RESOLVE</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SECTION E — SKILLS MATRIX
+══════════════════════════════════════════════════════════════ -->
+<section id="matrix" class="sec sec--matrix" data-sector-name="SECTOR A.05 — INSTRUMENTS" data-alt="2140">
+
+  <div class="sec__head">
+    <div class="sec__head-top">
+      <span class="sec__idx mono">A.05</span>
+      <span class="sec__alt mono">ALT. 2,140 M · SKILL MATRIX</span>
+    </div>
+    <h2 class="sec__title">
+      <span class="line"><span data-reveal data-fit>INSTRUMENTS</span></span>
+    </h2>
+  </div>
+
+  <div class="mtx">
+    <div class="mtx__col">
+      <h4 class="mtx__hd mono">01 — DEVELOPMENT</h4>
+      <ul class="mtx__list">
+        <li data-skill="92"><span>Python</span><i><b></b></i><em class="mono">92</em></li>
+        <li data-skill="88"><span>Flutter</span><i><b></b></i><em class="mono">88</em></li>
+        <li data-skill="78"><span>Kotlin</span><i><b></b></i><em class="mono">78</em></li>
+        <li data-skill="90"><span>JavaScript</span><i><b></b></i><em class="mono">90</em></li>
+        <li data-skill="94"><span>HTML5 / CSS3</span><i><b></b></i><em class="mono">94</em></li>
+        <li data-skill="80"><span>Meta Graph API</span><i><b></b></i><em class="mono">80</em></li>
+        <li data-skill="86"><span>REST APIs</span><i><b></b></i><em class="mono">86</em></li>
+      </ul>
+    </div>
+
+    <div class="mtx__col">
+      <h4 class="mtx__hd mono">02 — CREATIVE MOTION</h4>
+      <ul class="mtx__list">
+        <li data-skill="95"><span>Adobe After Effects</span><i><b></b></i><em class="mono">95</em></li>
+        <li data-skill="89"><span>DaVinci Resolve</span><i><b></b></i><em class="mono">89</em></li>
+        <li data-skill="74"><span>Blender (3D)</span><i><b></b></i><em class="mono">74</em></li>
+      </ul>
+      <h4 class="mtx__hd mono mtx__hd--2">03 — WEB MOTION &amp; CANVAS</h4>
+      <ul class="mtx__list">
+        <li data-skill="91"><span>GSAP</span><i><b></b></i><em class="mono">91</em></li>
+        <li data-skill="87"><span>ScrollTrigger</span><i><b></b></i><em class="mono">87</em></li>
+        <li data-skill="84"><span>Lenis Smooth Scroll</span><i><b></b></i><em class="mono">84</em></li>
+        <li data-skill="88"><span>HTML5 Canvas API</span><i><b></b></i><em class="mono">88</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── SOUNDBOARD / VISUALIZER ─────────────────────────── -->
+  <div class="snd" id="soundboard">
+    <div class="snd__head">
+      <span class="mf__tag mono">PLAYGROUND 03</span>
+      <h3 class="mf__title">Signal Board</h3>
+      <p class="mf__sub mono">HIT <b>A</b> <b>S</b> <b>D</b> <b>F</b> ON YOUR KEYBOARD — THE TERRAIN LISTENS</p>
+    </div>
+
+    <div class="snd__wrap">
+      <canvas class="snd__scope" data-scope aria-hidden="true"></canvas>
+      <div class="snd__pads" data-pads>
+        <button class="pad" type="button" data-pad="A" data-sound="kick">
+          <b class="mono">A</b><span class="mono">SUB KICK</span>
+        </button>
+        <button class="pad" type="button" data-pad="S" data-sound="snare">
+          <b class="mono">S</b><span class="mono">NOISE HIT</span>
+        </button>
+        <button class="pad" type="button" data-pad="D" data-sound="blip">
+          <b class="mono">D</b><span class="mono">DATA BLIP</span>
+        </button>
+        <button class="pad" type="button" data-pad="F" data-sound="sweep">
+          <b class="mono">F</b><span class="mono">RIDGE SWEEP</span>
+        </button>
+      </div>
+      <div class="snd__meta mono">
+        <span data-snd-state>AUDIO ENGINE — IDLE</span>
+        <span data-snd-last>—</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SECTION F — CONTACT / FOOTER
+══════════════════════════════════════════════════════════════ -->
+<footer id="contact" class="sec sec--contact" data-sector-name="SECTOR A.06 — SUMMIT" data-alt="2480">
+
+  <div class="ct__top">
+    <div class="sec__head-top">
+      <span class="sec__idx mono">A.06</span>
+      <span class="sec__alt mono">ALT. 2,480 M · SUMMIT</span>
+    </div>
+    <h2 class="ct__big">
+      <span class="line"><span data-reveal data-fit>LET'S BUILD</span></span>
+      <span class="line"><span data-reveal data-fit>THE NEXT PEAK</span></span>
+    </h2>
+  </div>
+
+  <a class="ct__mail" href="mailto:tandjendra11@gmail.com" data-magnetic data-cursor="hide">
+    <span>tandjendra11@gmail.com</span>
+    <i>↗</i>
+  </a>
+
+  <div class="ct__grid">
+    <ul class="ct__social">
+      <li><a href="https://github.com/TanDjendra" target="_blank" rel="noopener" data-magnetic>
+        <span class="ct__n mono">01</span><span class="ct__p">GITHUB</span><span class="ct__h mono">@TanDjendra</span></a></li>
+      <li><a href="https://linkedin.com/in/tan-heradhe-635b782b2" target="_blank" rel="noopener" data-magnetic>
+        <span class="ct__n mono">02</span><span class="ct__p">LINKEDIN</span><span class="ct__h mono">@TanDjendra</span></a></li>
+      <li><a href="https://www.instagram.com/calestaan/" target="_blank" rel="noopener" data-magnetic>
+        <span class="ct__n mono">03</span><span class="ct__p">INSTAGRAM</span><span class="ct__h mono">@calestaan</span></a></li>
+      <li><a href="https://www.tiktok.com/@samuelltann?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener" data-magnetic>
+        <span class="ct__n mono">04</span><span class="ct__p">TIKTOK</span><span class="ct__h mono">@samuelltann</span></a></li>
+      <li><button type="button" data-copy="TannIndomie" data-magnetic>
+        <span class="ct__n mono">05</span><span class="ct__p">DISCORD</span><span class="ct__h mono">TannIndomie</span></button></li>
+    </ul>
+
+    <div class="ct__side mono">
+      <p class="ct__avail"><i></i>AVAILABLE FOR COLLABORATION</p>
+      <p>LOCAL TIME <b data-clock>--:--:--</b></p>
+      <p>LAT 07°15'S · LON 112°45'E</p>
+      <p>ELEV. 2,480 M — SUMMIT REACHED</p>
+    </div>
+  </div>
+
+  <div class="ct__bottom mono">
+    <span>© <b data-year>2026</b> TAN HERADHE RAT DJENDRA</span>
+    <span>BUILT WITH VANILLA JS · GSAP · LENIS · CANVAS</span>
+    <span><button type="button" data-terminal-open class="ct__cli">TYPE <kbd>~</kbd> FOR THE CLI</button></span>
+  </div>
+</footer>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SECRET CLI TERMINAL
+══════════════════════════════════════════════════════════════ -->
+<div id="terminal" role="dialog" aria-modal="true" aria-label="Secret terminal" hidden>
+  <div class="term__win">
+    <div class="term__bar mono">
+      <span>tan@topography — /usr/local/portfolio</span>
+      <button type="button" data-terminal-close aria-label="Close terminal">ESC ✕</button>
+    </div>
+    <div class="term__out mono" data-term-out></div>
+    <form class="term__in mono" data-term-form autocomplete="off">
+      <span class="term__ps">visitor@trail:~$</span>
+      <input type="text" data-term-input spellcheck="false" autocomplete="off" aria-label="Terminal input" />
+    </form>
+  </div>
+</div>
+
+<!-- Embed overlay for showreel -->
+<div id="embed" class="ovl" hidden>
+  <button class="ovl__close" type="button" data-embed-close aria-label="Close">✕</button>
+  <div class="ovl__frame">
+    <div class="ovl__ph mono">
+      <span>▶ SHOWREEL EMBED SLOT</span>
+      <small>Drop an &lt;iframe&gt; or assets/videos/showreel.mp4 here</small>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="mono" aria-live="polite"></div>
+
+<!-- ── LIBRARIES ─────────────────────────────────────────────── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+
+<!-- ── APP ───────────────────────────────────────────────────── -->
+<script src="contour.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
